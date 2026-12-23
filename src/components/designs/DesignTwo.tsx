@@ -26,6 +26,7 @@ import { useParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { FaCalendarAlt, FaQrcode, FaShareAlt } from 'react-icons/fa';
 import { IoMdPersonAdd } from 'react-icons/io';
+import ShareBackConfirm from '../connect/ShareBackConfirm';
 
 interface DesignTwoProps {
   profileData: ProfileData;
@@ -35,6 +36,7 @@ export default function DesignTwo({ profileData }: DesignTwoProps) {
   const [connectOpen, setConnectOpen] = useState(false);
   const [appointmentOpen, setAppointmentOpen] = useState(false);
   const [vCardBlob, setVCardBlob] = useState<Blob | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const params = useParams();
   const slug = params.slug as string;
@@ -60,7 +62,7 @@ export default function DesignTwo({ profileData }: DesignTwoProps) {
         return;
       }
       await handleContactSave(profileData);
-      setConnectOpen(false);
+      if (profileData.contact_status === '1') setConfirmOpen(true);
     } catch (error) {
       console.error('Error saving contact:', error);
     }
@@ -334,6 +336,12 @@ export default function DesignTwo({ profileData }: DesignTwoProps) {
           Save Contact
         </Button>
       </div>
+      <ShareBackConfirm
+        profile={profileData}
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        onConfirm={() => setConnectOpen(true)}
+      />
     </div>
   );
 }

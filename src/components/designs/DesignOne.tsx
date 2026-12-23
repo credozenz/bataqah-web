@@ -24,6 +24,7 @@ import React, { useEffect, useState } from 'react';
 import { FiPhone } from 'react-icons/fi';
 import { PiQrCodeBold, PiShareNetworkBold } from 'react-icons/pi';
 import { TfiEmail } from 'react-icons/tfi';
+import ShareBackConfirm from '../connect/ShareBackConfirm';
 import VideoList from '../gallery/VideoList';
 
 interface DesignOneProps {
@@ -34,6 +35,7 @@ export default function DesignOne({ profileData }: DesignOneProps) {
   const [open, setOpen] = useState(false);
   const [appointmentOpen, setAppointmentOpen] = useState(false);
   const [vCardBlob, setVCardBlob] = useState<Blob | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const params = useParams();
   const slug = params.slug as string;
@@ -79,7 +81,7 @@ export default function DesignOne({ profileData }: DesignOneProps) {
       // Cleanup
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      setOpen(true);
+      setConfirmOpen(true);
     } catch (error) {
       console.error('Error saving contact:', error);
     }
@@ -239,6 +241,13 @@ export default function DesignOne({ profileData }: DesignOneProps) {
               Save
             </Button>
           )}
+
+          <ShareBackConfirm
+            profile={profileData}
+            open={confirmOpen}
+            onOpenChange={setConfirmOpen}
+            onConfirm={() => setOpen(true)}
+          />
 
           <Connect profile={profileData} open={open} onOpenChange={setOpen} />
 
